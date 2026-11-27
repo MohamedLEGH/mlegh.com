@@ -2,12 +2,22 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { typst } from 'astro-typst';
 import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://example.com',
-	integrations: [mdx(), sitemap()],
+	integrations: [
+		mdx(),
+		sitemap(),
+		typst({
+			options: {
+				remPx: 14,
+			},
+			target: () => 'svg',
+		}),
+	],
 	fonts: [
 		{
 			provider: fontProviders.local(),
