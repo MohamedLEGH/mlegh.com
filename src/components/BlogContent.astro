@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import PostPreview from './PostPreview.astro';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const posts = (await getCollection('blog'))
+	.filter((post) => !post.data.draft)
+	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+---
+
+<h1 class="title mb-12">{t('blog.heading')}</h1>
+<ul class="space-y-6" role="list">
+	{
+		posts.map((post) => (
+			<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+				<PostPreview post={post} lang={lang} withDesc />
+			</li>
+		))
+	}
+</ul>

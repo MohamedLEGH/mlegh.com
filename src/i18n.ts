@@ -17,6 +17,8 @@ export const ui = {
 		'lang.switchLabel': 'Lire ce site en anglais',
 		'home.intro':
 			'Bienvenue sur le site web de Mohamed Amine LEGHERABA, docteur-ingénieur en informatique.',
+		'home.description':
+			'Le site web de Mohamed Amine LEGHERABA, docteur-ingénieur en informatique.',
 		'about.title': 'À propos | Mohamed Amine LEGHERABA',
 		'about.description':
 			'Mohamed Amine LEGHERABA, docteur-ingénieur en informatique : recherche, parcours et contact.',
@@ -26,6 +28,11 @@ export const ui = {
 		'blog.title': 'Blog | Mohamed Amine LEGHERABA',
 		'blog.description': 'Articles et notes de Mohamed Amine LEGHERABA.',
 		'post.updated': 'Mis à jour le',
+		'blog.heading': 'Articles',
+		'theme.toggle': 'Changer de thème',
+		'a11y.skip': 'Aller au contenu',
+		'nav.toggle': 'Ouvrir le menu',
+		'footer.top': 'Retour en haut',
 	},
 	en: {
 		'nav.home': 'Home',
@@ -37,6 +44,8 @@ export const ui = {
 		'lang.switchLabel': 'Read this site in French',
 		'home.intro':
 			'Welcome to the website of Mohamed Amine LEGHERABA, PhD engineer in computer science.',
+		'home.description':
+			'The website of Mohamed Amine LEGHERABA, PhD engineer in computer science.',
 		'about.title': 'About | Mohamed Amine LEGHERABA',
 		'about.description':
 			'Mohamed Amine LEGHERABA, PhD engineer in computer science: research, career and contact.',
@@ -46,6 +55,11 @@ export const ui = {
 		'blog.title': 'Blog | Mohamed Amine LEGHERABA',
 		'blog.description': 'Posts and notes by Mohamed Amine LEGHERABA.',
 		'post.updated': 'Last updated on',
+		'blog.heading': 'Posts',
+		'theme.toggle': 'Toggle theme',
+		'a11y.skip': 'Skip to content',
+		'nav.toggle': 'Open main menu',
+		'footer.top': 'Back to top',
 	},
 } satisfies Record<Lang, Record<string, string>>;
 

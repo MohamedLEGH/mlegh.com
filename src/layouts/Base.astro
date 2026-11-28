@@ -1,0 +1,39 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import ThemeProvider from '../components/ThemeProvider.astro';
+import { getLangFromUrl, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+	title: string;
+	description: string;
+	lang?: Lang;
+	wide?: boolean;
+}
+
+const { title, description, wide = false } = Astro.props;
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<!doctype html>
+<html class="scroll-smooth" lang={lang}>
+	<head>
+		<BaseHead title={title} description={description} />
+		<ThemeProvider />
+	</head>
+	<body
+		class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-3xl flex-col px-4 pt-16 font-mono text-sm font-normal antialiased sm:px-8"
+	>
+		<a
+			class="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50"
+			href="#main">{t('a11y.skip')}</a
+		>
+		<Header />
+		<main id="main" class:list={{ 'max-w-none': wide }}>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

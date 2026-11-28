@@ -1,13 +1,13 @@
 ---
-import Page from '../../layouts/Page.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import HomeContent from '../../components/HomeContent.astro';
+import Base from '../../layouts/Base.astro';
+import { SITE_TITLE } from '../../consts';
 import { useTranslations, type Lang } from '../../i18n';
 
 const lang: Lang = 'en';
 const t = useTranslations(lang);
 ---
 
-<Page title={SITE_TITLE} description={SITE_DESCRIPTION} lang={lang}>
-	<h1>Mohamed Amine LEGHERABA</h1>
-	<p>{t('home.intro')}</p>
-</Page>
+<Base title={SITE_TITLE} description={t('home.description')} lang={lang}>
+	<HomeContent lang={lang} />
+</Base>

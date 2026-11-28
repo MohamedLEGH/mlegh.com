@@ -8,12 +8,18 @@ const blog = defineCollection({
 	// Type-check frontmatter using a schema
 	schema: ({ image }) =>
 		z.object({
-			title: z.string(),
+			title: z.string().max(60),
 			description: z.string(),
-			// Transform string to Date object
-			pubDate: z.coerce.date(),
+			publishDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
-			heroImage: z.optional(image()),
+			coverImage: z
+				.object({
+					src: image(),
+					alt: z.string(),
+				})
+				.optional(),
+			tags: z.array(z.string()).default([]),
+			draft: z.boolean().default(false),
 		}),
 });
 

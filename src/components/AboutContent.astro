@@ -8,7 +8,7 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<div class="prose" lang={lang}>
+<div class="prose prose-sm max-w-none" lang={lang}>
 	{
 		lang === 'fr' ? (
 			<>
@@ -30,10 +30,15 @@ const { lang } = Astro.props;
 					En dehors du travail, je m'engage dans l'accompagnement scolaire, dans l'économie sociale
 					et solidaire, ainsi que dans la vie de ma ville, Plaisir. Le soufisme et l'Algérie, mon
 					pays d'origine, occupent également une place importante dans ma vie. Pour échanger,
-					écrivez-moi à <a href="mailto:mlegheraba@protonmail.com">mlegheraba@protonmail.com</a>, ou
-					retrouvez-moi sur{' '}
-					<a href="https://www.linkedin.com/in/dr-mohamed-amine-legheraba-b4b771119/">LinkedIn</a>
-					et <a href="https://github.com/MohamedLEGH">GitHub</a>.
+					écrivez-moi à{' '}
+					<a class="cactus-link" href="mailto:mlegheraba@protonmail.com"
+						>mlegheraba@protonmail.com</a
+					>, ou retrouvez-moi sur{' '}
+					<a
+						class="cactus-link"
+						href="https://www.linkedin.com/in/dr-mohamed-amine-legheraba-b4b771119/">LinkedIn</a
+					>{' '}
+					et <a class="cactus-link" href="https://github.com/MohamedLEGH">GitHub</a>.
 				</p>
 			</>
 		) : (
@@ -55,27 +60,16 @@ const { lang } = Astro.props;
 					Outside of work, I am involved in tutoring, in the social and solidarity economy, and in
 					the life of my town, Plaisir. Sufism and Algeria, my country of origin, also hold an
 					important place in my life. If you would like to get in touch, write to{' '}
-					<a href="mailto:mlegheraba@protonmail.com">mlegheraba@protonmail.com</a>, or find me on{' '}
-					<a href="https://www.linkedin.com/in/dr-mohamed-amine-legheraba-b4b771119/">LinkedIn</a>
-					and <a href="https://github.com/MohamedLEGH">GitHub</a>.
+					<a class="cactus-link" href="mailto:mlegheraba@protonmail.com"
+						>mlegheraba@protonmail.com</a
+					>, or find me on{' '}
+					<a
+						class="cactus-link"
+						href="https://www.linkedin.com/in/dr-mohamed-amine-legheraba-b4b771119/">LinkedIn</a
+					>{' '}
+					and <a class="cactus-link" href="https://github.com/MohamedLEGH">GitHub</a>.
 				</p>
 			</>
 		)
 	}
 </div>
-
-<style>
-	.prose {
-		max-width: 65ch;
-		color: rgb(var(--gray-dark));
-		line-height: 1.8;
-	}
-
-	.prose p {
-		margin-bottom: 1.4em;
-	}
-
-	.prose p:last-child {
-		margin-bottom: 0;
-	}
-</style>

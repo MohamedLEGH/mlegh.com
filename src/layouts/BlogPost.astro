@@ -1,87 +1,62 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import Header from '../components/Header.astro';
-import { getLangFromUrl, useTranslations, type Lang } from '../i18n';
+import { getLangFromUrl, useTranslations } from '../i18n';
+import BaseLayout from './Base.astro';
 
-type Props = CollectionEntry<'blog'>['data'] & { lang?: Lang };
+interface Props {
+	post: CollectionEntry<'blog'>;
+	lang?: 'fr' | 'en';
+}
 
-const { title, description, pubDate, updatedDate, heroImage, lang = getLangFromUrl(Astro.url) } =
-	Astro.props;
+const { post } = Astro.props;
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const { title, description, publishDate, updatedDate, coverImage, tags, draft } = post.data;
 ---
 
-<html lang={lang}>
-	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
-	</head>
-
-	<body>
-		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+<BaseLayout title={title} description={description} lang={lang}>
+	<article class="grow break-words">
+		{
+			coverImage && (
+				<div class="mb-6 aspect-video">
+					<Image
+						alt={coverImage.alt}
+						class="h-full w-full rounded object-cover"
+						height={420}
+						src={coverImage.src}
+						width={748}
+					/>
 				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} lang={lang} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									{t('post.updated')} <FormattedDate date={updatedDate} lang={lang} />
-								</div>
-							)}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
+			)
+		}
+		{draft ? <span class="text-base text-red-500">(Draft)</span> : null}
+		<h1 class="title">{title}</h1>
+		<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+			<p class="font-semibold">
+				<FormattedDate date={publishDate} lang={lang} />
+			</p>
+			{
+				updatedDate && (
+					<span class="bg-quote/5 text-quote rounded-lg px-2 py-1">
+						{t('post.updated')}
+						<FormattedDate class="ms-1" date={updatedDate} lang={lang} />
+					</span>
+				)
+			}
+		</div>
+		{
+			tags.length > 0 && (
+				<div class="mt-2 flex flex-wrap gap-2">
+					{tags.map((tag) => (
+						<span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">#{tag}</span>
+					))}
 				</div>
-			</article>
-		</main>
-		<Footer />
-	</body>
-</html>
+			)
+		}
+		<div class="prose prose-sm prose-headings:text-accent-2 prose-headings:font-semibold mt-10">
+			<slot />
+		</div>
+	</article>
+</BaseLayout>

@@ -2,6 +2,7 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 import { typst } from 'astro-typst';
 import { defineConfig, fontProviders } from 'astro/config';
 
@@ -25,6 +26,9 @@ export default defineConfig({
 			target: () => 'svg',
 		}),
 	],
+	vite: {
+		plugins: [tailwindcss()],
+	},
 	fonts: [
 		{
 			provider: fontProviders.local(),

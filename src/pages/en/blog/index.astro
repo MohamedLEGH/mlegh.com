@@ -1,12 +1,12 @@
 ---
-import BlogList from '../../../components/BlogList.astro';
-import Page from '../../../layouts/Page.astro';
+import BlogContent from '../../../components/BlogContent.astro';
+import Base from '../../../layouts/Base.astro';
 import { useTranslations, type Lang } from '../../../i18n';
 
 const lang: Lang = 'en';
 const t = useTranslations(lang);
 ---
 
-<Page title={t('blog.title')} description={t('blog.description')} lang={lang} wide>
-	<BlogList lang={lang} />
-</Page>
+<Base title={t('blog.title')} description={t('blog.description')} lang={lang}>
+	<BlogContent lang={lang} />
+</Base>

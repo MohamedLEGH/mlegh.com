@@ -15,6 +15,6 @@ const post = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data} lang="en">
+<BlogPost post={post} lang="en">
 	<Content />
 </BlogPost>

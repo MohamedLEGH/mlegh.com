@@ -1,13 +1,13 @@
 ---
 import AboutContent from '../components/AboutContent.astro';
-import Page from '../layouts/Page.astro';
+import Base from '../layouts/Base.astro';
 import { useTranslations, type Lang } from '../i18n';
 
 const lang: Lang = 'fr';
 const t = useTranslations(lang);
 ---
 
-<Page title={t('about.title')} description={t('about.description')} lang={lang}>
-	<h1>À propos</h1>
+<Base title={t('about.title')} description={t('about.description')} lang={lang}>
+	<h1 class="title mb-10">{t('nav.about')}</h1>
 	<AboutContent lang={lang} />
-</Page>
+</Base>

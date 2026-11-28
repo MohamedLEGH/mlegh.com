@@ -1,8 +1,10 @@
 ---
 title: 'Markdown Style Guide'
 description: 'Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro.'
-pubDate: 'Jun 19 2024'
-heroImage: '../../assets/blog-placeholder-1.jpg'
+publishDate: 'Jun 19 2024'
+coverImage:
+  src: '../../assets/blog-placeholder-1.jpg'
+  alt: 'Illustration'
 ---
 
 Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro.
