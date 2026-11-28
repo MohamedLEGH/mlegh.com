@@ -1,5 +1,5 @@
 ---
-import { otherLang, getLangFromUrl, languages, localizePath, switchLocalePath, useTranslations } from '../i18n';
+import { otherLang, getLangFromUrl, localizePath, switchLocalePath, useTranslations } from '../i18n';
 import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 
@@ -18,13 +18,13 @@ const target = otherLang(lang);
 			<HeaderLink href={localizePath('/blog', lang)}>{t('nav.blog')}</HeaderLink>
 			<HeaderLink href={localizePath('/cv', lang)}>{t('nav.cv')}</HeaderLink>
 			<HeaderLink href={localizePath('/about', lang)}>{t('nav.about')}</HeaderLink>
+			<a
+				class="lang-switch"
+				href={switchLocalePath(Astro.url.pathname, target)}
+				hreflang={target}
+				aria-label={t('lang.switchLabel')}
+			>{target.toUpperCase()}</a>
 		</div>
-		<a
-			class="lang-switch"
-			href={switchLocalePath(Astro.url.pathname, target)}
-			hreflang={target}
-			aria-label={t('lang.switchLabel')}
-		>{languages[target]}</a>
 		<div class="social-links">
 			<a href="https://www.linkedin.com/in/dr-mohamed-amine-legheraba-b4b771119/" target="_blank">
 				<span class="sr-only">Connect with Mohamed Amine LEGHERABA on LinkedIn</span>
@@ -83,15 +83,12 @@ const target = otherLang(lang);
 		display: flex;
 	}
 	.lang-switch {
-		font-size: 0.85em;
-		border: 1px solid rgb(var(--gray-light));
-		border-radius: 9999px;
-		padding: 0.3em 0.8em;
-		margin-left: 0.8em;
-		color: rgb(var(--gray-dark));
+		font-size: 0.8em;
+		letter-spacing: 0.05em;
+		color: rgb(var(--gray));
 	}
 	.lang-switch:hover {
-		border-color: rgb(var(--gray));
+		color: rgb(var(--gray-dark));
 	}
 	@media (max-width: 720px) {
 		nav {
@@ -106,7 +103,7 @@ const target = otherLang(lang);
 			display: none;
 		}
 		.lang-switch {
-			margin-left: auto;
+			margin-left: 0;
 		}
 		.internal-links {
 			order: 3;
