@@ -38,7 +38,7 @@ const posts = (await getCollection('blog'))
 	<ul class="space-y-4" role="list">
 		{
 			posts.map((post) => (
-				<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+				<li>
 					<PostPreview post={post} lang={lang} />
 				</li>
 			))

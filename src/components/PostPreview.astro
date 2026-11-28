@@ -13,9 +13,11 @@ const { post, lang, withDesc = false } = Astro.props;
 const href = localizePath(`/blog/${post.id}/`, lang);
 ---
 
-<FormattedDate class="text-muted min-w-30 font-semibold" date={post.data.publishDate} lang={lang} />
-<div>
-	{post.data.draft && <span class="text-red-500">(Draft) </span>}
-	<a class="cactus-link" href={href}>{post.data.title}</a>
+<div class="grid gap-1 sm:grid-cols-[auto_1fr] sm:gap-x-4">
+	<FormattedDate class="text-muted min-w-30 font-semibold" date={post.data.publishDate} lang={lang} />
+	<div>
+		{post.data.draft && <span class="text-red-500">(Draft) </span>}
+		<a class="cactus-link" href={href}>{post.data.title}</a>
+		{withDesc && <q class="mt-1 block text-xs leading-relaxed italic">{post.data.description}</q>}
+	</div>
 </div>
-{withDesc && <q class="line-clamp-3 italic">{post.data.description}</q>}
