@@ -1,0 +1,12 @@
+---
+import CvView from '../../components/CvView.astro';
+import Page from '../../layouts/Page.astro';
+import { useTranslations, type Lang } from '../../i18n';
+
+const lang: Lang = 'en';
+const t = useTranslations(lang);
+---
+
+<Page title={t('cv.title')} description={t('cv.description')} lang={lang} wide>
+	<CvView lang={lang} />
+</Page>

@@ -1,9 +1,12 @@
 ---
+import { getLangFromUrl, useTranslations } from '../i18n';
+
 const today = new Date();
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Mohamed Amine LEGHERABA. All rights reserved.
+	&copy; {today.getFullYear()} Mohamed Amine LEGHERABA. {t('footer.rights')}
 	<div class="social-links">
 		<a href="https://www.linkedin.com/in/dr-mohamed-amine-legheraba-b4b771119/" target="_blank">
 			<span class="sr-only">Connect with Mohamed Amine LEGHERABA on LinkedIn</span>

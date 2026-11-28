@@ -1,19 +1,30 @@
 ---
+import { otherLang, getLangFromUrl, languages, localizePath, switchLocalePath, useTranslations } from '../i18n';
 import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const target = otherLang(lang);
 ---
 
 <header>
 	<nav>
 		<h2>
-			<a href="/">{SITE_TITLE}</a>
+			<a href={localizePath('/', lang)}>{SITE_TITLE}</a>
 		</h2>
 		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/cv">CV</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
+			<HeaderLink href={localizePath('/', lang)}>{t('nav.home')}</HeaderLink>
+			<HeaderLink href={localizePath('/blog', lang)}>{t('nav.blog')}</HeaderLink>
+			<HeaderLink href={localizePath('/cv', lang)}>{t('nav.cv')}</HeaderLink>
+			<HeaderLink href={localizePath('/about', lang)}>{t('nav.about')}</HeaderLink>
 		</div>
+		<a
+			class="lang-switch"
+			href={switchLocalePath(Astro.url.pathname, target)}
+			hreflang={target}
+			aria-label={t('lang.switchLabel')}
+		>{languages[target]}</a>
 		<div class="social-links">
 			<a href="https://www.linkedin.com/in/dr-mohamed-amine-legheraba-b4b771119/" target="_blank">
 				<span class="sr-only">Connect with Mohamed Amine LEGHERABA on LinkedIn</span>
@@ -71,9 +82,40 @@ import HeaderLink from './HeaderLink.astro';
 	.social-links a {
 		display: flex;
 	}
+	.lang-switch {
+		font-size: 0.85em;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 9999px;
+		padding: 0.3em 0.8em;
+		margin-left: 0.8em;
+		color: rgb(var(--gray-dark));
+	}
+	.lang-switch:hover {
+		border-color: rgb(var(--gray));
+	}
 	@media (max-width: 720px) {
+		nav {
+			flex-wrap: wrap;
+			row-gap: 0.3em;
+			padding-bottom: 0.3em;
+		}
+		h2 {
+			padding: 0.8em 0;
+		}
 		.social-links {
 			display: none;
+		}
+		.lang-switch {
+			margin-left: auto;
+		}
+		.internal-links {
+			order: 3;
+			display: flex;
+			width: 100%;
+			justify-content: center;
+		}
+		.internal-links a {
+			padding: 0.4em 0.5em;
 		}
 	}
 </style>

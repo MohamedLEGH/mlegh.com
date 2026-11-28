@@ -1,68 +1,12 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import Cv from '../cv-web.typ';
+import CvView from '../components/CvView.astro';
+import Page from '../layouts/Page.astro';
+import { useTranslations, type Lang } from '../i18n';
+
+const lang: Lang = 'fr';
+const t = useTranslations(lang);
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead
-			title="CV | Mohamed Amine LEGHERABA"
-			description="Curriculum Vitae of Mohamed Amine LEGHERABA"
-		/>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<div class="cv">
-				<p class="cv-download"><a href="/cv.pdf">Download PDF</a></p>
-				<Cv />
-			</div>
-		</main>
-		<Footer />
-	</body>
-</html>
-
-<style>
-	main {
-		width: 100%;
-		display: flex;
-		justify-content: center;
-	}
-
-	.cv {
-		width: 100%;
-		max-width: 900px;
-		margin: 2em auto;
-		padding: 0 1em;
-	}
-
-	.cv :global(svg) {
-		width: 100%;
-		height: auto;
-		display: block;
-		margin-bottom: 1.5em;
-		box-shadow: var(--box-shadow);
-	}
-
-	.cv-download {
-		margin: 0 0 1em;
-		text-align: right;
-	}
-
-	.cv-download a {
-		display: inline-block;
-		padding: 0.4em 0.9em;
-		border-radius: 9999px;
-		background: rgb(var(--black));
-		color: rgb(var(--gray-light));
-		text-decoration: none;
-		font-size: 0.9em;
-	}
-
-	.cv-download a:hover {
-		background: rgb(var(--gray-dark));
-	}
-</style>
+<Page title={t('cv.title')} description={t('cv.description')} lang={lang} wide>
+	<CvView lang={lang} />
+</Page>
