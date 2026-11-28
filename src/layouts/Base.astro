@@ -10,20 +10,19 @@ interface Props {
 	description: string;
 	lang?: Lang;
 	wide?: boolean;
-	light?: boolean;
 }
 
-const { title, description, wide = false, light = false } = Astro.props;
+const { title, description, wide = false } = Astro.props;
 const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const width = wide ? 'max-w-5xl' : 'max-w-3xl';
 ---
 
 <!doctype html>
-<html class="scroll-smooth" data-theme={light ? 'light' : undefined} lang={lang}>
+<html class="scroll-smooth" lang={lang}>
 	<head>
 		<BaseHead title={title} description={description} />
-		{!light && <ThemeProvider />}
+		<ThemeProvider />
 	</head>
 	<body
 		class:list={[
@@ -35,7 +34,7 @@ const width = wide ? 'max-w-5xl' : 'max-w-3xl';
 			class="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50"
 			href="#main">{t('a11y.skip')}</a
 		>
-		<Header light={light} />
+		<Header />
 		<main id="main">
 			<slot />
 		</main>

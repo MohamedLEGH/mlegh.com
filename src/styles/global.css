@@ -131,6 +131,7 @@
 
 .cv svg {
 	width: 100%;
+	background-color: #fff;
 	height: auto;
 	display: block;
 	margin-bottom: 1.5em;

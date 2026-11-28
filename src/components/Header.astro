@@ -9,7 +9,6 @@ import {
 } from '../i18n';
 import ThemeToggle from './ThemeToggle.astro';
 
-const { light = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const target = otherLang(lang);
@@ -59,7 +58,7 @@ const isActive = (href: string) => {
 		</nav>
 	</div>
 	<div class="ms-auto flex items-center">
-		{!light && <ThemeToggle />}
+		<ThemeToggle />
 		<mobile-button>
 			<button
 				aria-expanded="false"
