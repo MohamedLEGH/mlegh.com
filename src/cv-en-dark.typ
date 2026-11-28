@@ -2,6 +2,7 @@
 #import "@preview/brilliant-cv:3.3.0": cv
 
 #let metadata = toml("cv/metadata.toml") + (language: "en")
+#let metadata = metadata + (layout: metadata.layout + (awesome_color: "#f472b6"))
 #let footer = metadata.layout.at("footer", default: (:))
 #let metadata = metadata + (
   layout: metadata.layout + (
@@ -12,15 +13,17 @@
 #let import-modules(modules, lang: metadata.language) = {
   for module in modules {
     include {
-      "cv/modules_" + lang + "/" + module + ".typ"
+      "cv-dark/modules_" + lang + "/" + module + ".typ"
     }
   }
 }
 
 #set page(fill: rgb("#121212"))
-#show text: set text(fill: rgb("#eaeaea"))
-#show line: set line(stroke: rgb("#3f3f46"))
-#show rect: set rect(stroke: rgb("#3f3f46"))
+#show text.where(fill: black): set text(fill: rgb("#eaeaea"))
+#show text.where(fill: rgb("#343a40")): set text(fill: rgb("#eaeaea"))
+#show text.where(fill: rgb("#212529")): set text(fill: rgb("#eaeaea"))
+#show text.where(fill: rgb("#999999")): set text(fill: rgb("#9ca3af"))
+#show line: set line(stroke: 0.9pt + rgb("#3f3f46"))
 
 #show: cv.with(
   metadata,

@@ -2,6 +2,8 @@
 dist/
 # generated types
 .astro/
+# generated dark CV modules
+src/cv-dark/
 
 # dependencies
 node_modules/
