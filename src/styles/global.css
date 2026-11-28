@@ -131,7 +131,6 @@
 
 .cv svg {
 	width: 100%;
-	background-color: #fff;
 	height: auto;
 	display: block;
 	margin-bottom: 1.5em;
@@ -140,4 +139,13 @@
 		0 1px 2px rgb(0 0 0 / 8%),
 		0 18px 40px rgb(0 0 0 / 12%);
 	outline: 1px solid rgb(0 0 0 / 6%);
+}
+
+.cv-light svg {
+	background-color: #fff;
+}
+
+.cv-dark svg {
+	background-color: #121212;
+	outline-color: rgb(255 255 255 / 10%);
 }

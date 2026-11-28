@@ -1,6 +1,8 @@
 ---
 import CvEn from '../cv-en.typ';
+import CvEnDark from '../cv-en-dark.typ';
 import CvFr from '../cv-fr.typ';
+import CvFrDark from '../cv-fr-dark.typ';
 import { useTranslations, type Lang } from '../i18n';
 
 interface Props {
@@ -36,6 +38,9 @@ const pdf = lang === 'fr' ? '/cv_fr.pdf' : '/cv.pdf';
 		{t('cv.download')}
 	</a>
 </div>
-<div class="cv">
+<div class="cv cv-light dark:hidden">
 	{lang === 'fr' ? <CvFr /> : <CvEn />}
+</div>
+<div class="cv cv-dark hidden dark:block">
+	{lang === 'fr' ? <CvFrDark /> : <CvEnDark />}
 </div>
