@@ -15,6 +15,7 @@ interface Props {
 const { title, description, wide = false } = Astro.props;
 const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const width = wide ? 'max-w-5xl' : 'max-w-3xl';
 ---
 
 <!doctype html>
@@ -24,14 +25,17 @@ const t = useTranslations(lang);
 		<ThemeProvider />
 	</head>
 	<body
-		class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-3xl flex-col px-4 pt-16 font-mono text-sm font-normal antialiased sm:px-8"
+		class:list={[
+			'bg-global-bg text-global-text mx-auto flex min-h-screen flex-col px-4 pt-16 font-mono text-sm font-normal antialiased sm:px-8',
+			width,
+		]}
 	>
 		<a
 			class="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5 focus:z-50"
 			href="#main">{t('a11y.skip')}</a
 		>
 		<Header />
-		<main id="main" class:list={{ 'max-w-none': wide }}>
+		<main id="main">
 			<slot />
 		</main>
 		<Footer />

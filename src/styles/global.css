@@ -135,5 +135,8 @@
 	display: block;
 	margin-bottom: 1.5em;
 	border-radius: 4px;
-	box-shadow: 0 2px 6px rgb(0 0 0 / 10%);
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 8%),
+		0 18px 40px rgb(0 0 0 / 12%);
+	outline: 1px solid rgb(0 0 0 / 6%);
 }
