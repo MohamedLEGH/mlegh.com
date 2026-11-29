@@ -41,6 +41,26 @@ The `src/content/` directory contains "collections" of related Markdown and MDX 
 
 Any static assets, like images, can be placed in the `public/` directory.
 
+
+## Reproducible build (Guix)
+
+`manifest.scm` provides Node, git, rsync and the fonts used when the CV is
+rendered to SVG at build time:
+
+```bash
+guix shell -m manifest.scm -- npm ci
+guix shell -m manifest.scm -- npm run build
+```
+
+The CV repo (`src/cv`) has its own manifest for compiling the PDFs.
+
+
+## Deployment
+
+`npm run deploy` builds in the Guix environment and rsyncs `dist/` directly
+to `/srv/mlegh.com` on the server. Server setup (rsync, Caddy serving that
+directory) is handled once, outside this repository.
+
 ## 🧞 Commands
 
 All commands are run from the root of the project, from a terminal:
