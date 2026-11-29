@@ -57,7 +57,7 @@ The CV repo (`src/cv`) has its own manifest for compiling the PDFs.
 
 ## Deployment
 
-`npm run deploy` builds in the Guix environment and rsyncs `dist/` directly
+`just deploy` builds in the Guix environment and rsyncs `dist/` directly
 to `/srv/mlegh.com` on the server. Server setup (rsync, Caddy serving that
 directory) is handled once, outside this repository.
 
@@ -73,6 +73,10 @@ All commands are run from the root of the project, from a terminal:
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
+| `just dev`                | Dev server inside the pinned Guix environment    |
+| `just build`              | Build into `dist/` inside the Guix environment   |
+| `just deploy`             | Build and publish to the server                  |
+| `just`                    | List recipes                                     |
 
 ## 👀 Want to learn more?
 
