@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteContent from '../components/SiteContent.astro';
+import { useTranslations, type Lang } from '../i18n';
+
+const lang: Lang = 'fr';
+const t = useTranslations(lang);
+---
+
+<Base title={t('site.title')} description={t('site.description')} lang={lang}>
+	<SiteContent lang={lang} />
+</Base>

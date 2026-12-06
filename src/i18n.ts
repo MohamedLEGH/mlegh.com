@@ -13,6 +13,7 @@ export const ui = {
 		'nav.publications': 'Publications',
 		'nav.cv': 'CV',
 		'nav.about': 'À propos',
+		'nav.site': 'Ce site',
 		'footer.rights': 'Tous droits réservés.',
 		'lang.switch': 'English',
 		'lang.switchLabel': 'Lire ce site en anglais',
@@ -28,6 +29,9 @@ export const ui = {
 		'cv.download': 'Télécharger le PDF',
 		'blog.title': 'Blog | Mohamed Amine LEGHERABA',
 		'blog.description': 'Articles et notes de Mohamed Amine LEGHERABA.',
+		'site.title': 'Ce site | Mohamed Amine LEGHERABA',
+		'site.description':
+			'Comment ce site est fait : Astro, Typst, Guix, Caddy, et le code source.',
 		'publications.title': 'Publications | Mohamed Amine LEGHERABA',
 		'publications.description':
 			'Articles scientifiques et thèse de Mohamed Amine LEGHERABA.',
@@ -52,6 +56,7 @@ export const ui = {
 		'nav.publications': 'Publications',
 		'nav.cv': 'CV',
 		'nav.about': 'About',
+		'nav.site': 'This site',
 		'footer.rights': 'All rights reserved.',
 		'lang.switch': 'Français',
 		'lang.switchLabel': 'Read this site in French',
@@ -67,6 +72,9 @@ export const ui = {
 		'cv.download': 'Download PDF',
 		'blog.title': 'Blog | Mohamed Amine LEGHERABA',
 		'blog.description': 'Posts and notes by Mohamed Amine LEGHERABA.',
+		'site.title': 'This site | Mohamed Amine LEGHERABA',
+		'site.description':
+			'How this site is built: Astro, Typst, Guix, Caddy, and the source code.',
 		'publications.title': 'Publications | Mohamed Amine LEGHERABA',
 		'publications.description':
 			'Scientific papers and PhD thesis by Mohamed Amine LEGHERABA.',

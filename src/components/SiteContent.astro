@@ -1,0 +1,77 @@
+---
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<h1 class="title mb-10">{t('nav.site')}</h1>
+
+<div class="prose prose-sm max-w-none">
+	{
+		lang === 'fr' ? (
+			<>
+				<p>
+					Ce site est volontairement simple : des pages statiques générées à partir de fichiers
+					Markdown et d’un peu de code, sans base de données ni suivi publicitaire. Les articles
+					et les pages vivent dans le dépôt, et la publication consiste à construire le site puis
+					à envoyer les fichiers sur le serveur.
+				</p>
+				<ul>
+					<li>
+						<strong>Astro</strong> — génération de site statique, routage par fichiers, contenu
+						Markdown/MDX ;
+					</li>
+					<li><strong>Tailwind CSS</strong> — styles et thème clair/sombre ;</li>
+					<li>
+						<strong>Typst</strong> — CV rendu en SVG au build, depuis un dépôt séparé ;
+					</li>
+					<li>
+						<strong>Guix</strong> — environnement de build reproductible (Node, polices du CV) ;
+					</li>
+					<li>
+						<strong>Caddy + rsync</strong> — fichiers statiques servis directement, sans base de
+						données ni conteneur ;
+					</li>
+					<li><strong>GitHub</strong> — code source et versionnement.</li>
+				</ul>
+				<p>
+					Le code est public :{' '}
+					<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com">dépôt du site</a>{' '}
+					et <a class="cactus-link" href="https://github.com/MohamedLEGH/cv">dépôt du CV</a>.
+				</p>
+			</>
+		) : (
+			<>
+				<p>
+					This site is deliberately simple: static pages generated from Markdown files and a bit
+					of code, with no database and no tracking. Articles and pages live in the repository,
+					and publishing means building the site and sending the files to the server.
+				</p>
+				<ul>
+					<li>
+						<strong>Astro</strong> — static site generation, file-based routing, Markdown/MDX
+						content;
+					</li>
+					<li><strong>Tailwind CSS</strong> — styling and light/dark themes;</li>
+					<li><strong>Typst</strong> — CV rendered to SVG at build time, from a separate repo;</li>
+					<li><strong>Guix</strong> — reproducible build environment (Node, CV fonts);</li>
+					<li>
+						<strong>Caddy + rsync</strong> — static files served directly, no database or
+						container;
+					</li>
+					<li><strong>GitHub</strong> — source code and version control.</li>
+				</ul>
+				<p>
+					The code is public:{' '}
+					<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com">website repo</a>{' '}
+					and <a class="cactus-link" href="https://github.com/MohamedLEGH/cv">CV repo</a>.
+				</p>
+			</>
+		)
+	}
+</div>

@@ -1,11 +1,12 @@
 ---
-import type { Lang } from '../i18n';
+import { localizePath, useTranslations, type Lang } from '../i18n';
 
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div class="prose prose-sm max-w-none" lang={lang}>
@@ -40,6 +41,11 @@ const { lang } = Astro.props;
 					>{' '}
 					et <a class="cactus-link" href="https://github.com/MohamedLEGH">GitHub</a>.
 				</p>
+				<p>
+					Le site lui-même est décrit sur la page{' '}
+					<a class="cactus-link" href={localizePath('/site', lang)}>{t('nav.site')}</a> : code
+					public, outils utilisés et choix techniques.
+				</p>
 			</>
 		) : (
 			<>
@@ -68,6 +74,11 @@ const { lang } = Astro.props;
 						href="https://www.linkedin.com/in/dr-mohamed-amine-legheraba-b4b771119/">LinkedIn</a
 					>{' '}
 					and <a class="cactus-link" href="https://github.com/MohamedLEGH">GitHub</a>.
+				</p>
+				<p>
+					The site itself is described on the{' '}
+					<a class="cactus-link" href={localizePath('/site', lang)}>{t('nav.site')}</a> page:
+					public code, tools and technical choices.
 				</p>
 			</>
 		)
