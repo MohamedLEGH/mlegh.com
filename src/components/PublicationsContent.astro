@@ -25,15 +25,32 @@ const t = useTranslations(lang);
 							{t('publications.arxiv')}
 						</a>
 					)}
-					<a class="cactus-link" href={publication.official} rel="noreferrer" target="_blank">
-						{t('publications.official')}
-					</a>
 					{publication.hal && (
 						<a class="cactus-link" href={publication.hal} rel="noreferrer" target="_blank">
 							{t('publications.hal')}
 						</a>
 					)}
+					{publication.official && (
+						<a class="cactus-link" href={publication.official} rel="noreferrer" target="_blank">
+							{t('publications.official')}
+						</a>
+					)}
 				</p>
+				{publication.proceedingsPending && (
+					<p class="text-muted mt-1 text-xs italic">{t('publications.proceedingsPending')}</p>
+				)}
+				{publication.doi && (
+					<p class="mt-1 text-xs">
+						<a
+							class="cactus-link"
+							href={`https://doi.org/${publication.doi}`}
+							rel="noreferrer"
+							target="_blank"
+						>
+							DOI {publication.doi}
+						</a>
+					</p>
+				)}
 			</li>
 		))
 	}
@@ -46,6 +63,8 @@ const t = useTranslations(lang);
 	<p class="mt-2 flex flex-wrap gap-x-4 text-xs font-semibold">
 		<a class="cactus-link" href={thesis.theses} rel="noreferrer" target="_blank">theses.fr</a>
 		<a class="cactus-link" href={thesis.hal} rel="noreferrer" target="_blank">PDF</a>
-		<a class="cactus-link" href={thesis.doi} rel="noreferrer" target="_blank">DOI</a>
+		<a class="cactus-link" href={`https://doi.org/${thesis.doi}`} rel="noreferrer" target="_blank">
+			DOI {thesis.doi}
+		</a>
 	</p>
 </section>

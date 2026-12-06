@@ -35,6 +35,7 @@ export const ui = {
 		'publications.arxiv': 'arXiv',
 		'publications.official': 'Publication officielle',
 		'publications.hal': 'HAL',
+		'publications.proceedingsPending': 'Actes à paraître',
 		'publications.thesis': 'Thèse de doctorat',
 		'publications.thesisInfo':
 			'Sorbonne Université / LIP6 — soutenue le 7 septembre 2026',
@@ -73,6 +74,7 @@ export const ui = {
 		'publications.arxiv': 'arXiv',
 		'publications.official': 'Publisher version',
 		'publications.hal': 'HAL',
+		'publications.proceedingsPending': 'Proceedings forthcoming',
 		'publications.thesis': 'PhD thesis',
 		'publications.thesisInfo':
 			'Sorbonne Université / LIP6 — defended on 7 September 2026',
