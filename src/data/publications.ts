@@ -15,7 +15,8 @@ export const publications: Publication[] = [
 		title: 'The Hub Learning',
 		authors:
 			'M. A. Legheraba, S. Galkiewicz, M. Potop-Butucaru, S. Tixeuil, B. Baynat, S. Fdida',
-		venue: 'IEEE Transactions on Networking, vol. 34, pp. 7820–7835 — 2026',
+		venue:
+			'IEEE Transactions on Networking — Special Issue on AI and Networking, vol. 34, pp. 7820–7835 — 2026',
 		year: 2026,
 		doi: '10.1109/TON.2026.3741719',
 		official: 'https://ieeexplore.ieee.org/document/11727098/',
@@ -23,7 +24,7 @@ export const publications: Publication[] = [
 	{
 		title: 'FLAIR: Distributed Federated Learning with Dynamic Clustering',
 		authors: 'I. Boutebicha, B. Zaghdoudi, M. A. Legheraba, M. Potop-Butucaru',
-		venue: 'NETYS 2026 — International Conference on Networked Systems, Agadir',
+		venue: 'NETYS 2026 — International Conference on Networked Systems, LNCS 16856, Agadir',
 		year: 2026,
 		doi: '10.48550/arXiv.2607.06025',
 		arxiv: 'https://arxiv.org/abs/2607.06025',
