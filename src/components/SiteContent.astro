@@ -21,13 +21,16 @@ const t = useTranslations(lang);
 					et les pages vivent dans le dépôt, et la publication consiste à construire le site puis
 					à envoyer les fichiers sur le serveur.
 				</p>
+
+				<h2>Dev</h2>
 				<ul>
 					<li>
 						<strong><a class="cactus-link" href="https://astro.build">Astro</a></strong> —
 						génération de site statique, routage par fichiers, contenu Markdown/MDX ;
 					</li>
 					<li>
-						<strong><a class="cactus-link" href="https://tailwindcss.com">Tailwind CSS</a></strong>{' '}
+						<strong><a class="cactus-link" href="https://tailwindcss.com">Tailwind CSS</a></strong
+						>{' '}
 						— styles et thème clair/sombre ;
 					</li>
 					<li>
@@ -39,17 +42,33 @@ const t = useTranslations(lang);
 						environnement de build reproductible (Node, polices du CV) ;
 					</li>
 					<li>
-						<strong
-							><a class="cactus-link" href="https://caddyserver.com">Caddy</a> +{' '}
-							<a class="cactus-link" href="https://rsync.samba.org">rsync</a></strong
-						>{' '}
-						— fichiers statiques servis directement, sans base de données ni conteneur ;
-					</li>
-					<li>
 						<strong><a class="cactus-link" href="https://github.com">GitHub</a></strong> — code
 						source et versionnement.
 					</li>
 				</ul>
+
+				<h2>Ops</h2>
+				<ul>
+					<li>
+						<strong
+							><a class="cactus-link" href="https://www.digitalocean.com">DigitalOcean</a></strong
+						>{' '}
+						— droplet (machine virtuelle) qui héberge le site ;
+					</li>
+					<li>
+						<strong><a class="cactus-link" href="https://www.debian.org">Debian</a></strong> —
+						système d’exploitation du droplet ;
+					</li>
+					<li>
+						<strong><a class="cactus-link" href="https://caddyserver.com">Caddy</a></strong> —
+						serveur web statique et certificats TLS ;
+					</li>
+					<li>
+						<strong><a class="cactus-link" href="https://rsync.samba.org">rsync</a></strong> —
+						envoi des fichiers construits vers le serveur.
+					</li>
+				</ul>
+
 				<p>
 					Le code du site est public :{' '}
 					<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com">dépôt du site</a>.
@@ -63,13 +82,16 @@ const t = useTranslations(lang);
 					of code, with no database and no tracking. Articles and pages live in the repository,
 					and publishing means building the site and sending the files to the server.
 				</p>
+
+				<h2>Dev</h2>
 				<ul>
 					<li>
 						<strong><a class="cactus-link" href="https://astro.build">Astro</a></strong> — static
 						site generation, file-based routing, Markdown/MDX content;
 					</li>
 					<li>
-						<strong><a class="cactus-link" href="https://tailwindcss.com">Tailwind CSS</a></strong>{' '}
+						<strong><a class="cactus-link" href="https://tailwindcss.com">Tailwind CSS</a></strong
+						>{' '}
 						— styling and light/dark themes;
 					</li>
 					<li>
@@ -81,17 +103,33 @@ const t = useTranslations(lang);
 						reproducible build environment (Node, CV fonts);
 					</li>
 					<li>
-						<strong
-							><a class="cactus-link" href="https://caddyserver.com">Caddy</a> +{' '}
-							<a class="cactus-link" href="https://rsync.samba.org">rsync</a></strong
-						>{' '}
-						— static files served directly, no database or container;
-					</li>
-					<li>
 						<strong><a class="cactus-link" href="https://github.com">GitHub</a></strong> — source
 						code and version control.
 					</li>
 				</ul>
+
+				<h2>Ops</h2>
+				<ul>
+					<li>
+						<strong
+							><a class="cactus-link" href="https://www.digitalocean.com">DigitalOcean</a></strong
+						>{' '}
+						— droplet (virtual machine) hosting the site;
+					</li>
+					<li>
+						<strong><a class="cactus-link" href="https://www.debian.org">Debian</a></strong> —
+						operating system of the droplet;
+					</li>
+					<li>
+						<strong><a class="cactus-link" href="https://caddyserver.com">Caddy</a></strong> —
+						static web server and TLS certificates;
+					</li>
+					<li>
+						<strong><a class="cactus-link" href="https://rsync.samba.org">rsync</a></strong> —
+						sending built files to the server.
+					</li>
+				</ul>
+
 				<p>
 					The website code is public:{' '}
 					<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com">website repo</a>.
