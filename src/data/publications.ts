@@ -10,6 +10,22 @@ export interface Publication {
 
 export const publications: Publication[] = [
 	{
+		title: 'The Hub Learning',
+		authors:
+			'M. A. Legheraba, S. Galkiewicz, M. Potop-Butucaru, S. Tixeuil, B. Baynat, S. Fdida',
+		venue: 'IEEE Transactions on Networking, vol. 34, pp. 7820–7835 — 2026',
+		year: 2026,
+		official: 'https://doi.org/10.1109/TON.2026.3741719',
+	},
+	{
+		title: 'FLAIR: Distributed Federated Learning with Dynamic Clustering',
+		authors: 'I. Boutebicha, B. Zaghdoudi, M. A. Legheraba, M. Potop-Butucaru',
+		venue: 'NETYS 2026 — International Conference on Networked Systems, Agadir',
+		year: 2026,
+		arxiv: 'https://arxiv.org/abs/2607.06025',
+		official: 'https://hal.science/hal-05289096',
+	},
+	{
 		title: 'LIFT: Byzantine Resilient Hub-Sampling',
 		authors: 'M. A. Legheraba, N. Rachdi, M. Potop-Butucaru, S. Tixeuil',
 		venue: 'CANDAR 2025, pp. 1–9 — IEEE',
@@ -24,6 +40,7 @@ export const publications: Publication[] = [
 		venue:
 			'AINA 2025 — Lecture Notes on Data Engineering and Communications Technologies, vol. 246, pp. 200–211 — Springer',
 		year: 2025,
+		arxiv: 'https://arxiv.org/abs/2605.27475',
 		official: 'https://link.springer.com/chapter/10.1007/978-3-031-87766-7_18',
 		hal: 'https://hal.science/hal-05107181',
 	},
