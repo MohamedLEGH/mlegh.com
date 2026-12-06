@@ -1,87 +1,67 @@
-# Astro Starter Kit: Blog
+# mlegh.com
 
-```sh
-npm create astro@latest -- --template blog
-```
+Site web personnel de **Mohamed Amine LEGHERABA** : <https://mlegh.com>
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+On y trouve les articles, les publications scientifiques, le CV et une page à
+propos. Le site est bilingue français/anglais (`/` et `/en/`).
 
-Features:
+## Stack
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+- [Astro](https://astro.build) en sortie statique, avec Tailwind CSS ;
+- CV écrit en [Typst](https://typst.app) et rendu en SVG au build, avec des
+  variantes claire et sombre ; les sources vivent dans le sous-module `src/cv` ;
+- articles en Markdown (content collections), RSS et sitemap ;
+- déploiement statique par `rsync`, servi par Caddy.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-
-## Reproducible build (Guix)
-
-`manifest.scm` provides Node, git, rsync and the fonts used when the CV is
-rendered to SVG at build time:
+## Développement
 
 ```bash
-guix shell -m manifest.scm -- npm ci
-guix shell -m manifest.scm -- npm run build
+just dev     # serveur local dans l'environnement Guix
+just build   # build dans dist/
+just         # liste des recettes
 ```
 
-The CV repo (`src/cv`) has its own manifest for compiling the PDFs.
+Les commandes npm restent disponibles (`npm run dev`, `npm run build`,
+`npm run preview`) mais le build de référence passe par Guix.
 
+## Build reproductible (Guix)
 
-## Deployment
+`manifest.scm` fournit Node, git et les polices utilisées pour rendre le CV :
 
-`just deploy` builds in the Guix environment and rsyncs `dist/` directly
-to `/srv/mlegh.com` on the server. Server setup (rsync, Caddy serving that
-directory) is handled once, outside this repository.
+```bash
+guix shell -m manifest.scm -- bash scripts/build.sh
+```
 
-## 🧞 Commands
+`scripts/build.sh` ne relance `npm ci` que si `package-lock.json` ou la version
+de Node changent. Le dépôt du CV (`src/cv`) a son propre manifeste pour
+compiler les PDFs.
 
-All commands are run from the root of the project, from a terminal:
+## Déploiement
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-| `just dev`                | Dev server inside the pinned Guix environment    |
-| `just build`              | Build into `dist/` inside the Guix environment   |
-| `just deploy`             | Build and publish to the server                  |
-| `just`                    | List recipes                                     |
+```bash
+just deploy
+```
 
-## 👀 Want to learn more?
+Le script construit le site dans l'environnement Guix puis publie `dist/` par
+`rsync` vers `/srv/mlegh.com`. Le serveur (rsync, Caddy) est configuré une
+seule fois, en dehors de ce dépôt.
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Structure
 
-## Credit
+```text
+src/
+├── assets/       images et polices traitées par Astro
+├── components/   composants d'interface
+├── content/      articles (Markdown/MDX)
+├── cv/           sous-module du dépôt du CV
+├── data/         données des publications
+├── i18n.ts       traductions et helpers FR/EN
+├── layouts/      gabarits de page
+├── pages/        routes (/publications, /cv, /blog, /en/…)
+└── styles/       styles Tailwind
+```
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+## Crédits
+
+Le design s'appuie sur [Astro Cactus](https://github.com/chrismwilliams/astro-theme-cactus),
+lui-même inspiré de [Bear Blog](https://github.com/HermanMartinus/bearblog/).
