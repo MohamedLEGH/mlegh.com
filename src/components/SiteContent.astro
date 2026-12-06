@@ -23,26 +23,37 @@ const t = useTranslations(lang);
 				</p>
 				<ul>
 					<li>
-						<strong>Astro</strong> — génération de site statique, routage par fichiers, contenu
-						Markdown/MDX ;
-					</li>
-					<li><strong>Tailwind CSS</strong> — styles et thème clair/sombre ;</li>
-					<li>
-						<strong>Typst</strong> — CV rendu en SVG au build, depuis un dépôt séparé ;
+						<strong><a class="cactus-link" href="https://astro.build">Astro</a></strong> —
+						génération de site statique, routage par fichiers, contenu Markdown/MDX ;
 					</li>
 					<li>
-						<strong>Guix</strong> — environnement de build reproductible (Node, polices du CV) ;
+						<strong><a class="cactus-link" href="https://tailwindcss.com">Tailwind CSS</a></strong>
+						— styles et thème clair/sombre ;
 					</li>
 					<li>
-						<strong>Caddy + rsync</strong> — fichiers statiques servis directement, sans base de
-						données ni conteneur ;
+						<strong><a class="cactus-link" href="https://typst.app">Typst</a></strong> — CV rendu
+						en SVG au build, depuis un dépôt séparé ;
 					</li>
-					<li><strong>GitHub</strong> — code source et versionnement.</li>
+					<li>
+						<strong><a class="cactus-link" href="https://guix.gnu.org">Guix</a></strong> —
+						environnement de build reproductible (Node, polices du CV) ;
+					</li>
+					<li>
+						<strong
+							><a class="cactus-link" href="https://caddyserver.com">Caddy</a> +
+							<a class="cactus-link" href="https://rsync.samba.org">rsync</a></strong
+						>
+						— fichiers statiques servis directement, sans base de données ni conteneur ;
+					</li>
+					<li>
+						<strong><a class="cactus-link" href="https://github.com">GitHub</a></strong> — code
+						source et versionnement.
+					</li>
 				</ul>
 				<p>
-					Le code est public :{' '}
-					<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com">dépôt du site</a>{' '}
-					et <a class="cactus-link" href="https://github.com/MohamedLEGH/cv">dépôt du CV</a>.
+					Le code du site est public :{' '}
+					<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com">dépôt du site</a>.
+					Le code du CV est lié depuis la page CV.
 				</p>
 			</>
 		) : (
@@ -54,22 +65,37 @@ const t = useTranslations(lang);
 				</p>
 				<ul>
 					<li>
-						<strong>Astro</strong> — static site generation, file-based routing, Markdown/MDX
-						content;
+						<strong><a class="cactus-link" href="https://astro.build">Astro</a></strong> — static
+						site generation, file-based routing, Markdown/MDX content;
 					</li>
-					<li><strong>Tailwind CSS</strong> — styling and light/dark themes;</li>
-					<li><strong>Typst</strong> — CV rendered to SVG at build time, from a separate repo;</li>
-					<li><strong>Guix</strong> — reproducible build environment (Node, CV fonts);</li>
 					<li>
-						<strong>Caddy + rsync</strong> — static files served directly, no database or
-						container;
+						<strong><a class="cactus-link" href="https://tailwindcss.com">Tailwind CSS</a></strong>
+						— styling and light/dark themes;
 					</li>
-					<li><strong>GitHub</strong> — source code and version control.</li>
+					<li>
+						<strong><a class="cactus-link" href="https://typst.app">Typst</a></strong> — CV
+						rendered to SVG at build time, from a separate repo;
+					</li>
+					<li>
+						<strong><a class="cactus-link" href="https://guix.gnu.org">Guix</a></strong> —
+						reproducible build environment (Node, CV fonts);
+					</li>
+					<li>
+						<strong
+							><a class="cactus-link" href="https://caddyserver.com">Caddy</a> +
+							<a class="cactus-link" href="https://rsync.samba.org">rsync</a></strong
+						>
+						— static files served directly, no database or container;
+					</li>
+					<li>
+						<strong><a class="cactus-link" href="https://github.com">GitHub</a></strong> — source
+						code and version control.
+					</li>
 				</ul>
 				<p>
-					The code is public:{' '}
-					<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com">website repo</a>{' '}
-					and <a class="cactus-link" href="https://github.com/MohamedLEGH/cv">CV repo</a>.
+					The website code is public:{' '}
+					<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com">website repo</a>.
+					The CV code is linked from the CV page.
 				</p>
 			</>
 		)

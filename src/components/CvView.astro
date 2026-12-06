@@ -38,6 +38,9 @@ const pdf = lang === 'fr' ? '/cv_fr.pdf' : '/cv.pdf';
 		{t('cv.download')}
 	</a>
 </div>
+<p class="mb-6 text-end text-xs">
+	<a class="cactus-link" href="https://github.com/MohamedLEGH/cv">{t('cv.sourceCode')}</a>
+</p>
 <div class="cv cv-light dark:hidden">
 	{lang === 'fr' ? <CvFr /> : <CvEn />}
 </div>
