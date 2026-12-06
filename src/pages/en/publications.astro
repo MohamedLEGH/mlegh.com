@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PublicationsContent from '../../components/PublicationsContent.astro';
+import { useTranslations, type Lang } from '../../i18n';
+
+const lang: Lang = 'en';
+const t = useTranslations(lang);
+---
+
+<Base title={t('publications.title')} description={t('publications.description')} lang={lang}>
+	<PublicationsContent lang={lang} />
+</Base>

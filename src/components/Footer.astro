@@ -9,6 +9,7 @@ const links = [
 	{ href: localizePath('/', lang), label: t('nav.home') },
 	{ href: localizePath('/about', lang), label: t('nav.about') },
 	{ href: localizePath('/blog', lang), label: t('nav.blog') },
+	{ href: localizePath('/publications', lang), label: t('nav.publications') },
 	{ href: localizePath('/cv', lang), label: t('nav.cv') },
 ];
 ---
@@ -50,7 +51,7 @@ const links = [
 	<nav aria-label="Footer" class="sm:divide-muted flex gap-x-2 sm:gap-x-0 sm:divide-x">
 		{
 			links.map((link) => (
-				<a class="hover:text-global-text px-4 py-2 hover:underline sm:py-0" href={link.href}>
+				<a class="hover:text-global-text whitespace-nowrap px-4 py-2 hover:underline sm:py-0" href={link.href}>
 					{link.label}
 				</a>
 			))

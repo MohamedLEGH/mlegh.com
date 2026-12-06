@@ -1,0 +1,51 @@
+---
+import { publications, thesis } from '../data/publications';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<h1 class="title mb-12">{t('publications.heading')}</h1>
+
+<ul class="space-y-8" role="list">
+	{
+		publications.map((publication) => (
+			<li>
+				<h2 class="text-accent-2 text-base font-semibold">{publication.title}</h2>
+				<p class="text-muted mt-1 text-xs">{publication.authors}</p>
+				<p class="mt-1 text-xs italic">{publication.venue}</p>
+				<p class="mt-2 flex flex-wrap gap-x-4 text-xs font-semibold">
+					{publication.arxiv && (
+						<a class="cactus-link" href={publication.arxiv} rel="noreferrer" target="_blank">
+							{t('publications.arxiv')}
+						</a>
+					)}
+					<a class="cactus-link" href={publication.official} rel="noreferrer" target="_blank">
+						{t('publications.official')}
+					</a>
+					{publication.hal && (
+						<a class="cactus-link" href={publication.hal} rel="noreferrer" target="_blank">
+							{t('publications.hal')}
+						</a>
+					)}
+				</p>
+			</li>
+		))
+	}
+</ul>
+
+<section class="mt-16">
+	<h2 class="text-accent-2 text-xl font-semibold">{t('publications.thesis')}</h2>
+	<h3 class="mt-4 text-base font-semibold">{thesis.title}</h3>
+	<p class="text-muted mt-1 text-xs">{t('publications.thesisInfo')}</p>
+	<p class="mt-2 flex flex-wrap gap-x-4 text-xs font-semibold">
+		<a class="cactus-link" href={thesis.theses} rel="noreferrer" target="_blank">theses.fr</a>
+		<a class="cactus-link" href={thesis.hal} rel="noreferrer" target="_blank">PDF</a>
+		<a class="cactus-link" href={thesis.doi} rel="noreferrer" target="_blank">DOI</a>
+	</p>
+</section>

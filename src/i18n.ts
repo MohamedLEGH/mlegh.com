@@ -10,6 +10,7 @@ export const ui = {
 	fr: {
 		'nav.home': 'Accueil',
 		'nav.blog': 'Blog',
+		'nav.publications': 'Publications',
 		'nav.cv': 'CV',
 		'nav.about': 'À propos',
 		'footer.rights': 'Tous droits réservés.',
@@ -27,6 +28,16 @@ export const ui = {
 		'cv.download': 'Télécharger le PDF',
 		'blog.title': 'Blog | Mohamed Amine LEGHERABA',
 		'blog.description': 'Articles et notes de Mohamed Amine LEGHERABA.',
+		'publications.title': 'Publications | Mohamed Amine LEGHERABA',
+		'publications.description':
+			'Articles scientifiques et thèse de Mohamed Amine LEGHERABA.',
+		'publications.heading': 'Publications',
+		'publications.arxiv': 'arXiv',
+		'publications.official': 'Publication officielle',
+		'publications.hal': 'HAL',
+		'publications.thesis': 'Thèse de doctorat',
+		'publications.thesisInfo':
+			'Sorbonne Université / LIP6 — soutenue le 7 septembre 2026',
 		'post.updated': 'Mis à jour le',
 		'blog.heading': 'Articles',
 		'theme.toggle': 'Changer de thème',
@@ -37,6 +48,7 @@ export const ui = {
 	en: {
 		'nav.home': 'Home',
 		'nav.blog': 'Blog',
+		'nav.publications': 'Publications',
 		'nav.cv': 'CV',
 		'nav.about': 'About',
 		'footer.rights': 'All rights reserved.',
@@ -54,6 +66,16 @@ export const ui = {
 		'cv.download': 'Download PDF',
 		'blog.title': 'Blog | Mohamed Amine LEGHERABA',
 		'blog.description': 'Posts and notes by Mohamed Amine LEGHERABA.',
+		'publications.title': 'Publications | Mohamed Amine LEGHERABA',
+		'publications.description':
+			'Scientific papers and PhD thesis by Mohamed Amine LEGHERABA.',
+		'publications.heading': 'Publications',
+		'publications.arxiv': 'arXiv',
+		'publications.official': 'Publisher version',
+		'publications.hal': 'HAL',
+		'publications.thesis': 'PhD thesis',
+		'publications.thesisInfo':
+			'Sorbonne Université / LIP6 — defended on 7 September 2026',
 		'post.updated': 'Last updated on',
 		'blog.heading': 'Posts',
 		'theme.toggle': 'Toggle theme',
