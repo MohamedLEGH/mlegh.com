@@ -15,18 +15,11 @@ const t = useTranslations(lang);
 	{
 		lang === 'fr' ? (
 			<>
-				<p>
-					Ce site est volontairement simple : des pages statiques générées à partir de fichiers
-					Markdown et d’un peu de code, sans base de données ni suivi publicitaire. Les articles
-					et les pages vivent dans le dépôt, et la publication consiste à construire le site puis
-					à envoyer les fichiers sur le serveur.
-				</p>
-
 				<h2>Dev</h2>
 				<ul>
 					<li>
 						<strong><a class="cactus-link" href="https://astro.build">Astro</a></strong> —
-						génération de site statique, routage par fichiers, contenu Markdown/MDX ;
+						framework JavaScript, contenu Markdown/MDX ;
 					</li>
 					<li>
 						<strong><a class="cactus-link" href="https://tailwindcss.com">Tailwind CSS</a></strong
@@ -35,19 +28,21 @@ const t = useTranslations(lang);
 					</li>
 					<li>
 						<strong><a class="cactus-link" href="https://typst.app">Typst</a></strong> — CV rendu
-						en SVG au build, depuis un dépôt séparé ;
+						en SVG au build, depuis un <a class="cactus-link" href="https://github.com/MohamedLEGH/cv">dépôt séparé</a> ;
 					</li>
 					<li>
 						<strong><a class="cactus-link" href="https://guix.gnu.org">Guix</a></strong> —
-						environnement de build reproductible (Node, polices du CV) ;
+						environnement de build reproductible ;
 					</li>
 					<li>
 						<strong><a class="cactus-link" href="https://just.systems">just</a></strong> —
-						raccourcis de build et de déploiement ;
+						scripts de build et de déploiement ;
 					</li>
 					<li>
 						<strong><a class="cactus-link" href="https://git-scm.com">Git</a></strong> — code
-						source et versionnement.
+						source (<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com"
+							>sur ce dépôt</a
+						>).
 					</li>
 				</ul>
 
@@ -72,26 +67,14 @@ const t = useTranslations(lang);
 						envoi des fichiers construits vers le serveur.
 					</li>
 				</ul>
-
-				<p>
-					Le code du site est public :{' '}
-					<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com">dépôt du site</a>.
-					Le code du CV est lié depuis la page CV.
-				</p>
 			</>
 		) : (
 			<>
-				<p>
-					This site is deliberately simple: static pages generated from Markdown files and a bit
-					of code, with no database and no tracking. Articles and pages live in the repository,
-					and publishing means building the site and sending the files to the server.
-				</p>
-
 				<h2>Dev</h2>
 				<ul>
 					<li>
-						<strong><a class="cactus-link" href="https://astro.build">Astro</a></strong> — static
-						site generation, file-based routing, Markdown/MDX content;
+						<strong><a class="cactus-link" href="https://astro.build">Astro</a></strong> —
+						JavaScript framework, Markdown/MDX content;
 					</li>
 					<li>
 						<strong><a class="cactus-link" href="https://tailwindcss.com">Tailwind CSS</a></strong
@@ -100,19 +83,22 @@ const t = useTranslations(lang);
 					</li>
 					<li>
 						<strong><a class="cactus-link" href="https://typst.app">Typst</a></strong> — CV
-						rendered to SVG at build time, from a separate repo;
+						rendered to SVG at build time, from a{' '}
+						<a class="cactus-link" href="https://github.com/MohamedLEGH/cv">separate repo</a>;
 					</li>
 					<li>
 						<strong><a class="cactus-link" href="https://guix.gnu.org">Guix</a></strong> —
-						reproducible build environment (Node, CV fonts);
+						reproducible build environment;
 					</li>
 					<li>
 						<strong><a class="cactus-link" href="https://just.systems">just</a></strong> — build
-						and deploy shortcuts;
+						and deploy scripts;
 					</li>
 					<li>
 						<strong><a class="cactus-link" href="https://git-scm.com">Git</a></strong> — source
-						code and version control.
+						code (<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com"
+							>on this repo</a
+						>).
 					</li>
 				</ul>
 
@@ -137,12 +123,6 @@ const t = useTranslations(lang);
 						sending built files to the server.
 					</li>
 				</ul>
-
-				<p>
-					The website code is public:{' '}
-					<a class="cactus-link" href="https://github.com/MohamedLEGH/mlegh.com">website repo</a>.
-					The CV code is linked from the CV page.
-				</p>
 			</>
 		)
 	}

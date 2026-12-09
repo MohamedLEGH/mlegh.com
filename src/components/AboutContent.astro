@@ -1,12 +1,11 @@
 ---
-import { localizePath, useTranslations, type Lang } from '../i18n';
+import type { Lang } from '../i18n';
 
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
-const t = useTranslations(lang);
 ---
 
 <div class="prose prose-sm max-w-none" lang={lang}>
@@ -16,9 +15,7 @@ const t = useTranslations(lang);
 				<p>
 					Je suis Mohamed Amine LEGHERABA, docteur-ingénieur en informatique et consultant
 					Blockchain &amp; IA. J'ai créé ce site pour avoir ma propre « maison » sur le web,
-					affranchie des réseaux sociaux : un endroit stable où partager mes réflexions et mon
-					parcours, mais aussi une occasion d'apprendre à gérer un site et de réunir au même
-					endroit les informations qui comptent pour moi.
+					affranchie des réseaux sociaux : un endroit où partager mes réflexions.
 				</p>
 				<p>
 					L'informatique est ma passion depuis toujours, au point d'en avoir fait mes études et mon
@@ -41,19 +38,13 @@ const t = useTranslations(lang);
 					>{' '}
 					et <a class="cactus-link" href="https://github.com/MohamedLEGH">GitHub</a>.
 				</p>
-				<p>
-					Le site lui-même est décrit sur la page{' '}
-					<a class="cactus-link" href={localizePath('/site', lang)}>{t('nav.site')}</a> : code
-					public, outils utilisés et choix techniques.
-				</p>
 			</>
 		) : (
 			<>
 				<p>
 					I am Mohamed Amine LEGHERABA, a PhD engineer in computer science and a Blockchain &amp;
-					AI consultant. I created this site to have my own home on the web, independent of social
-					networks: a stable place to share my thoughts and my journey, but also an opportunity to
-					learn how to run a website and to gather in one place the information that matters to me.
+					AI consultant. I created this site to have my own home on the web, independent of
+					social networks: a place to share my thoughts.
 				</p>
 				<p>
 					Computer science has been my passion for as long as I can remember, and it is why I
@@ -74,11 +65,6 @@ const t = useTranslations(lang);
 						href="https://www.linkedin.com/in/dr-mohamed-amine-legheraba-b4b771119/">LinkedIn</a
 					>{' '}
 					and <a class="cactus-link" href="https://github.com/MohamedLEGH">GitHub</a>.
-				</p>
-				<p>
-					The site itself is described on the{' '}
-					<a class="cactus-link" href={localizePath('/site', lang)}>{t('nav.site')}</a> page:
-					public code, tools and technical choices.
 				</p>
 			</>
 		)
