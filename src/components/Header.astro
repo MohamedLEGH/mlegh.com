@@ -51,15 +51,51 @@ const isActive = (href: string) => {
 					</a>
 				))
 			}
-			<a
-				class="text-muted px-2 py-4 text-xs font-semibold uppercase tracking-widest sm:px-4 sm:py-0 sm:underline-offset-2 sm:hover:underline"
-				href={switchLocalePath(Astro.url.pathname, target)}
-				hreflang={target}
-				aria-label={t('lang.switchLabel')}>{target.toUpperCase()}</a
-			>
 		</nav>
 	</div>
 	<div class="ms-auto flex items-center">
+		<a
+			class="hover:opacity-80 inline-flex h-9 w-9 items-center justify-center"
+			href={switchLocalePath(Astro.url.pathname, target)}
+			hreflang={target}
+			aria-label={t('lang.switchLabel')}
+		>
+			{
+				target === 'en' ? (
+					<svg
+						aria-hidden="true"
+						class="h-4 w-6 rounded-[2px] shadow-sm"
+						viewBox="0 0 60 30"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<clipPath id="uk-flag-clip">
+							<path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
+						</clipPath>
+						<path d="M0,0 v30 h60 v-30 z" fill="#00247d" />
+						<path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+						<path
+							d="M0,0 L60,30 M60,0 L0,30"
+							clip-path="url(#uk-flag-clip)"
+							stroke="#cf142b"
+							stroke-width="4"
+						/>
+						<path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+						<path d="M30,0 v30 M0,15 h60" stroke="#cf142b" stroke-width="6" />
+					</svg>
+				) : (
+					<svg
+						aria-hidden="true"
+						class="h-4 w-6 rounded-[2px] shadow-sm"
+						viewBox="0 0 3 2"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<rect width="3" height="2" fill="#fff" />
+						<rect width="1" height="2" fill="#0055a4" />
+						<rect x="2" width="1" height="2" fill="#ef4135" />
+					</svg>
+				)
+			}
+		</a>
 		<ThemeToggle />
 		<mobile-button>
 			<button
